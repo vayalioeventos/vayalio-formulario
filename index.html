@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vaya Lío · Datos del evento</title>
+
   <style>
     :root{
       --bg:#f7f3ef;
@@ -14,32 +15,39 @@
       --accent:#111111;
       --accent2:#d9b07a;
     }
+
     *{box-sizing:border-box}
+
     body{
       margin:0;
       font-family:Arial, Helvetica, sans-serif;
       background:var(--bg);
       color:var(--text);
     }
+
     .wrap{
       max-width:760px;
       margin:0 auto;
       padding:22px 14px 40px;
     }
+
     .brand{
       text-align:center;
       margin-bottom:18px;
     }
+
     .brand h1{
       margin:0;
       font-size:34px;
       letter-spacing:.5px;
     }
+
     .brand p{
       margin:8px 0 0;
       color:var(--muted);
       line-height:1.45;
     }
+
     .card{
       background:var(--card);
       border:1px solid var(--line);
@@ -47,10 +55,15 @@
       padding:22px;
       box-shadow:0 10px 28px rgba(0,0,0,.05);
     }
+
     .section{
       margin-top:22px;
     }
-    .section:first-child{margin-top:0}
+
+    .section:first-child{
+      margin-top:0;
+    }
+
     .section-title{
       font-size:14px;
       font-weight:700;
@@ -59,18 +72,24 @@
       margin:0 0 14px;
       color:#4b4642;
     }
+
     .grid{
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:14px;
     }
-    .full{grid-column:1 / -1}
+
+    .full{
+      grid-column:1 / -1;
+    }
+
     label{
       display:block;
       font-size:14px;
       font-weight:700;
       margin-bottom:6px;
     }
+
     input, select{
       width:100%;
       border:1px solid #d7cec6;
@@ -80,23 +99,28 @@
       background:#fff;
       outline:none;
     }
+
     input:focus, select:focus{
       border-color:#9c7c57;
       box-shadow:0 0 0 3px rgba(217,176,122,.20);
     }
+
     .choice-row{
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:10px;
     }
+
     .choice{
       position:relative;
     }
+
     .choice input{
       position:absolute;
       opacity:0;
       pointer-events:none;
     }
+
     .choice span{
       display:block;
       border:1px solid #d7cec6;
@@ -107,11 +131,13 @@
       cursor:pointer;
       background:#fff;
     }
+
     .choice input:checked + span{
       background:#111;
       color:#fff;
       border-color:#111;
     }
+
     .conditional{
       display:none;
       margin-top:14px;
@@ -120,7 +146,11 @@
       background:#fbf7f2;
       border-radius:14px;
     }
-    .conditional.active{display:block}
+
+    .conditional.active{
+      display:block;
+    }
+
     .notice{
       margin-top:20px;
       background:#fbf7f2;
@@ -131,9 +161,11 @@
       line-height:1.45;
       font-size:14px;
     }
+
     .actions{
       margin-top:22px;
     }
+
     button{
       width:100%;
       border:0;
@@ -143,17 +175,23 @@
       font-weight:800;
       cursor:pointer;
     }
+
     .primary{
       background:#111;
       color:white;
     }
-    .primary:hover{opacity:.92}
+
+    .primary:hover{
+      opacity:.92;
+    }
+
     .small{
       margin-top:10px;
       color:var(--muted);
       text-align:center;
       font-size:12px;
     }
+
     .error{
       display:none;
       margin-top:14px;
@@ -164,6 +202,7 @@
       border-radius:12px;
       font-size:14px;
     }
+
     .preview{
       display:none;
       margin-top:18px;
@@ -175,60 +214,145 @@
       font-size:14px;
       line-height:1.45;
     }
+
     @media (max-width:640px){
-      .grid{grid-template-columns:1fr}
-      .full{grid-column:auto}
-      .brand h1{font-size:30px}
-      .card{padding:18px}
-      .choice-row{grid-template-columns:1fr 1fr}
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .full{
+        grid-column:auto;
+      }
+
+      .brand h1{
+        font-size:30px;
+      }
+
+      .card{
+        padding:18px;
+      }
+
+      .choice-row{
+        grid-template-columns:1fr 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <div class="wrap">
+
     <div class="brand">
       <h1>VAYA LÍO</h1>
       <p>Complete estos datos para preparar correctamente su evento.</p>
     </div>
 
     <div class="card">
+
       <form id="eventoForm" novalidate>
+
         <div class="section">
+
           <h2 class="section-title">Datos para contrato</h2>
+
           <div class="grid">
+
             <div class="full">
-              <label for="nombre">Nombre y apellidos de la persona contratante *</label>
-              <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+              <label for="nombre">
+                Nombre y apellidos de la persona contratante *
+              </label>
+
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                autocomplete="name"
+                required
+              >
             </div>
 
             <div>
               <label for="dni">DNI / NIE *</label>
-              <input id="dni" name="dni" type="text" required>
+
+              <input
+                id="dni"
+                name="dni"
+                type="text"
+                required
+              >
             </div>
 
             <div>
               <label for="telefono">Teléfono *</label>
-              <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+
+              <input
+                id="telefono"
+                name="telefono"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <div class="full">
+              <label for="email">Correo electrónico *</label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                placeholder="ejemplo@correo.com"
+                required
+              >
             </div>
 
             <div class="full">
               <label for="direccion">Dirección *</label>
-              <input id="direccion" name="direccion" type="text" autocomplete="street-address" required>
+
+              <input
+                id="direccion"
+                name="direccion"
+                type="text"
+                autocomplete="street-address"
+                required
+              >
             </div>
+
           </div>
         </div>
 
+
         <div class="section">
+
           <h2 class="section-title">Datos del evento</h2>
+
           <div class="grid">
+
             <div>
               <label for="fecha">Fecha del evento *</label>
-              <input id="fecha" name="fecha" type="date" required>
+
+              <input
+                id="fecha"
+                name="fecha"
+                type="date"
+                required
+              >
             </div>
 
             <div>
+
               <label for="tipo">Clase de evento *</label>
-              <select id="tipo" name="tipo" required>
+
+              <select
+                id="tipo"
+                name="tipo"
+                required
+              >
+
                 <option value="">Seleccione</option>
                 <option value="Boda">Boda</option>
                 <option value="Comunión">Comunión</option>
@@ -236,249 +360,601 @@
                 <option value="Cumpleaños">Cumpleaños</option>
                 <option value="Fiesta">Fiesta</option>
                 <option value="Otro">Otro</option>
+
               </select>
+
             </div>
 
+
             <div class="full">
+
               <label for="lugar">Lugar del evento *</label>
-              <input id="lugar" name="lugar" type="text" required>
+
+              <input
+                id="lugar"
+                name="lugar"
+                type="text"
+                required
+              >
+
             </div>
 
+
             <div class="full">
+
               <label>¿Almuerzo o cena? *</label>
+
               <div class="choice-row">
+
                 <label class="choice">
-                  <input type="radio" name="servicio" value="Almuerzo" required>
+
+                  <input
+                    type="radio"
+                    name="servicio"
+                    value="Almuerzo"
+                    required
+                  >
+
                   <span>Almuerzo</span>
+
                 </label>
+
+
                 <label class="choice">
-                  <input type="radio" name="servicio" value="Cena" required>
+
+                  <input
+                    type="radio"
+                    name="servicio"
+                    value="Cena"
+                    required
+                  >
+
                   <span>Cena</span>
+
                 </label>
+
               </div>
+
             </div>
+
           </div>
+
 
           <div id="bloqueBoda" class="conditional">
+
             <div class="grid">
+
               <div class="full">
-                <label for="novios">Nombre de los novios *</label>
-                <input id="novios" type="text" placeholder="Ej.: Ana y Javier">
+
+                <label for="novios">
+                  Nombre de los novios *
+                </label>
+
+                <input
+                  id="novios"
+                  type="text"
+                  placeholder="Ej.: Ana y Javier"
+                >
+
               </div>
+
             </div>
+
           </div>
+
 
           <div id="bloqueComunion" class="conditional">
+
             <div class="grid">
+
               <div class="full">
-                <label for="ninosComunion">Nombre del niño, niña o niños de la comunión *</label>
-                <input id="ninosComunion" type="text" placeholder="Si son varios, escriba todos los nombres">
+
+                <label for="ninosComunion">
+                  Nombre del niño, niña o niños de la comunión *
+                </label>
+
+                <input
+                  id="ninosComunion"
+                  type="text"
+                  placeholder="Si son varios, escriba todos los nombres"
+                >
+
               </div>
+
+
               <div>
-                <label for="padreComunion">Nombre del padre *</label>
-                <input id="padreComunion" type="text">
+
+                <label for="padreComunion">
+                  Nombre del padre *
+                </label>
+
+                <input
+                  id="padreComunion"
+                  type="text"
+                >
+
               </div>
+
+
               <div>
-                <label for="madreComunion">Nombre de la madre *</label>
-                <input id="madreComunion" type="text">
+
+                <label for="madreComunion">
+                  Nombre de la madre *
+                </label>
+
+                <input
+                  id="madreComunion"
+                  type="text"
+                >
+
               </div>
+
             </div>
+
           </div>
+
 
           <div id="bloqueBautizo" class="conditional">
+
             <div class="grid">
+
               <div class="full">
-                <label for="ninoBautizo">Nombre del niño o niña que se bautiza *</label>
-                <input id="ninoBautizo" type="text">
+
+                <label for="ninoBautizo">
+                  Nombre del niño o niña que se bautiza *
+                </label>
+
+                <input
+                  id="ninoBautizo"
+                  type="text"
+                >
+
               </div>
+
+
               <div>
-                <label for="padreBautizo">Nombre del padre *</label>
-                <input id="padreBautizo" type="text">
+
+                <label for="padreBautizo">
+                  Nombre del padre *
+                </label>
+
+                <input
+                  id="padreBautizo"
+                  type="text"
+                >
+
               </div>
+
+
               <div>
-                <label for="madreBautizo">Nombre de la madre *</label>
-                <input id="madreBautizo" type="text">
+
+                <label for="madreBautizo">
+                  Nombre de la madre *
+                </label>
+
+                <input
+                  id="madreBautizo"
+                  type="text"
+                >
+
               </div>
+
             </div>
+
           </div>
+
 
           <div id="bloqueCumple" class="conditional">
+
             <div class="grid">
+
               <div class="full">
-                <label for="cumpleanero">Nombre del cumpleañero/a *</label>
-                <input id="cumpleanero" type="text">
+
+                <label for="cumpleanero">
+                  Nombre del cumpleañero/a *
+                </label>
+
+                <input
+                  id="cumpleanero"
+                  type="text"
+                >
+
               </div>
+
+
               <div>
-                <label for="responsableCumple">Persona responsable *</label>
-                <input id="responsableCumple" type="text">
+
+                <label for="responsableCumple">
+                  Persona responsable *
+                </label>
+
+                <input
+                  id="responsableCumple"
+                  type="text"
+                >
+
               </div>
+
+
               <div>
-                <label for="telefonoResponsableCumple">Teléfono de la persona responsable *</label>
-                <input id="telefonoResponsableCumple" type="tel" inputmode="tel">
+
+                <label for="telefonoResponsableCumple">
+                  Teléfono de la persona responsable *
+                </label>
+
+                <input
+                  id="telefonoResponsableCumple"
+                  type="tel"
+                  inputmode="tel"
+                >
+
               </div>
+
             </div>
+
           </div>
+
         </div>
 
+
         <div class="notice">
-          Revise los datos antes de enviarlos. Al pulsar el botón se abrirá WhatsApp con la información preparada para enviarla a Vaya Lío.
+
+          Revise los datos antes de enviarlos.
+          Al pulsar el botón se abrirá WhatsApp con la información
+          preparada para enviarla a Vaya Lío.
+
         </div>
+
 
         <div id="error" class="error"></div>
 
+
         <div class="actions">
-          <button class="primary" type="submit">ENVIAR DATOS POR WHATSAPP</button>
-          <div class="small">Los datos no se envían hasta que pulse “Enviar” dentro de WhatsApp.</div>
+
+          <button
+            class="primary"
+            type="submit"
+          >
+            ENVIAR DATOS POR WHATSAPP
+          </button>
+
+          <div class="small">
+            Los datos no se envían hasta que pulse “Enviar” dentro de WhatsApp.
+          </div>
+
         </div>
 
+
         <div id="preview" class="preview"></div>
+
       </form>
+
     </div>
+
   </div>
 
+
   <script>
-    // Sustituir por el número de WhatsApp Business de Vaya Lío
-    // en formato internacional, sin +, espacios ni guiones.
+
     const NUMERO_WHATSAPP = "34672832783";
 
-    const tipo = document.getElementById("tipo");
+
+    const tipo =
+      document.getElementById("tipo");
+
 
     const bloques = {
-      "Boda": document.getElementById("bloqueBoda"),
-      "Comunión": document.getElementById("bloqueComunion"),
-      "Bautizo": document.getElementById("bloqueBautizo"),
-      "Cumpleaños": document.getElementById("bloqueCumple")
+
+      "Boda":
+        document.getElementById("bloqueBoda"),
+
+      "Comunión":
+        document.getElementById("bloqueComunion"),
+
+      "Bautizo":
+        document.getElementById("bloqueBautizo"),
+
+      "Cumpleaños":
+        document.getElementById("bloqueCumple")
+
     };
+
 
     const camposPorTipo = {
-      "Boda": ["novios"],
-      "Comunión": ["ninosComunion", "padreComunion", "madreComunion"],
-      "Bautizo": ["ninoBautizo", "padreBautizo", "madreBautizo"],
-      "Cumpleaños": ["cumpleanero", "responsableCumple", "telefonoResponsableCumple"]
+
+      "Boda":
+        ["novios"],
+
+      "Comunión":
+        [
+          "ninosComunion",
+          "padreComunion",
+          "madreComunion"
+        ],
+
+      "Bautizo":
+        [
+          "ninoBautizo",
+          "padreBautizo",
+          "madreBautizo"
+        ],
+
+      "Cumpleaños":
+        [
+          "cumpleanero",
+          "responsableCumple",
+          "telefonoResponsableCumple"
+        ]
+
     };
 
+
     function valor(id){
-      return document.getElementById(id).value.trim();
+
+      return document
+        .getElementById(id)
+        .value
+        .trim();
+
     }
+
 
     function fechaBonita(iso){
-      if(!iso) return "";
-      const [y,m,d] = iso.split("-");
+
+      if(!iso){
+        return "";
+      }
+
+      const [y,m,d] =
+        iso.split("-");
+
       return `${d}/${m}/${y}`;
+
     }
+
 
     function actualizarCamposCondicionales(){
-      Object.values(bloques).forEach(b => b.classList.remove("active"));
 
-      Object.values(camposPorTipo).flat().forEach(id => {
-        document.getElementById(id).required = false;
-      });
+      Object
+        .values(bloques)
+        .forEach(
+          b => b.classList.remove("active")
+        );
 
-      const seleccionado = tipo.value;
+
+      Object
+        .values(camposPorTipo)
+        .flat()
+        .forEach(id => {
+
+          document
+            .getElementById(id)
+            .required = false;
+
+        });
+
+
+      const seleccionado =
+        tipo.value;
+
 
       if(bloques[seleccionado]){
-        bloques[seleccionado].classList.add("active");
+
+        bloques[seleccionado]
+          .classList
+          .add("active");
+
       }
 
-      (camposPorTipo[seleccionado] || []).forEach(id => {
-        document.getElementById(id).required = true;
-      });
+
+      (camposPorTipo[seleccionado] || [])
+        .forEach(id => {
+
+          document
+            .getElementById(id)
+            .required = true;
+
+        });
+
     }
 
-    tipo.addEventListener("change", actualizarCamposCondicionales);
+
+    tipo.addEventListener(
+      "change",
+      actualizarCamposCondicionales
+    );
+
 
     function lineasSegunEvento(){
-      const t = tipo.value;
-      const lineas = [];
+
+      const t =
+        tipo.value;
+
+      const lineas =
+        [];
+
 
       if(t === "Boda"){
-        lineas.push(`Nombre de los novios: ${valor("novios")}`);
+
+        lineas.push(
+          `Nombre de los novios: ${valor("novios")}`
+        );
+
       }
+
 
       if(t === "Comunión"){
-        lineas.push(`Nombre niño/a o niños: ${valor("ninosComunion")}`);
-        lineas.push(`Padre: ${valor("padreComunion")}`);
-        lineas.push(`Madre: ${valor("madreComunion")}`);
+
+        lineas.push(
+          `Nombre niño/a o niños: ${valor("ninosComunion")}`
+        );
+
+        lineas.push(
+          `Padre: ${valor("padreComunion")}`
+        );
+
+        lineas.push(
+          `Madre: ${valor("madreComunion")}`
+        );
+
       }
+
 
       if(t === "Bautizo"){
-        lineas.push(`Nombre niño/a bautizo: ${valor("ninoBautizo")}`);
-        lineas.push(`Padre: ${valor("padreBautizo")}`);
-        lineas.push(`Madre: ${valor("madreBautizo")}`);
+
+        lineas.push(
+          `Nombre niño/a bautizo: ${valor("ninoBautizo")}`
+        );
+
+        lineas.push(
+          `Padre: ${valor("padreBautizo")}`
+        );
+
+        lineas.push(
+          `Madre: ${valor("madreBautizo")}`
+        );
+
       }
+
 
       if(t === "Cumpleaños"){
-        lineas.push(`Cumpleañero/a: ${valor("cumpleanero")}`);
-        lineas.push(`Persona responsable: ${valor("responsableCumple")}`);
-        lineas.push(`Teléfono responsable: ${valor("telefonoResponsableCumple")}`);
+
+        lineas.push(
+          `Cumpleañero/a: ${valor("cumpleanero")}`
+        );
+
+        lineas.push(
+          `Persona responsable: ${valor("responsableCumple")}`
+        );
+
+        lineas.push(
+          `Teléfono responsable: ${valor("telefonoResponsableCumple")}`
+        );
+
       }
+
 
       return lineas;
+
     }
+
 
     function construirMensaje(){
-      const servicio = document.querySelector('input[name="servicio"]:checked');
+
+      const servicio =
+        document.querySelector(
+          'input[name="servicio"]:checked'
+        );
+
 
       const base = [
+
         "DATOS EVENTO - VAYA LÍO",
+
         "",
+
         "DATOS PARA CONTRATO",
+
         `Nombre y apellidos: ${valor("nombre")}`,
+
         `DNI/NIE: ${valor("dni")}`,
+
         `Teléfono: ${valor("telefono")}`,
+
+        `Correo electrónico: ${valor("email")}`,
+
         `Dirección: ${valor("direccion")}`,
+
         "",
+
         "DATOS DEL EVENTO",
+
         `Fecha del evento: ${fechaBonita(valor("fecha"))}`,
+
         `Clase de evento: ${valor("tipo")}`,
+
         `Lugar del evento: ${valor("lugar")}`,
+
         `Servicio: ${servicio ? servicio.value : ""}`
+
       ];
 
-      const extra = lineasSegunEvento();
+
+      const extra =
+        lineasSegunEvento();
+
 
       if(extra.length){
-        base.push("", ...extra);
+
+        base.push(
+          "",
+          ...extra
+        );
+
       }
+
 
       return base.join("\n");
+
     }
 
-    document.getElementById("eventoForm").addEventListener("submit", function(e){
-      e.preventDefault();
 
-      const error = document.getElementById("error");
-      error.style.display = "none";
-      error.textContent = "";
+    document
+      .getElementById("eventoForm")
+      .addEventListener(
+        "submit",
+        function(e){
 
-      actualizarCamposCondicionales();
+          e.preventDefault();
 
-      if(!this.checkValidity()){
-        error.textContent = "Falta algún dato obligatorio. Revise los campos marcados con *.";
-        error.style.display = "block";
-        this.reportValidity();
-        return;
-      }
 
-      if(NUMERO_WHATSAPP.includes("X")){
-        const mensaje = construirMensaje();
+          const error =
+            document.getElementById("error");
 
-        document.getElementById("preview").textContent =
-          "FORMULARIO LISTO.\n\nSolo falta configurar el número de WhatsApp Business de Vaya Lío.\n\nMensaje que recibirá:\n\n" + mensaje;
 
-        document.getElementById("preview").style.display = "block";
+          error.style.display =
+            "none";
 
-        error.textContent = "Falta configurar el número de WhatsApp Business de Vaya Lío.";
-        error.style.display = "block";
-        return;
-      }
+          error.textContent =
+            "";
 
-      const mensaje = construirMensaje();
-      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.location.href = url;
-    });
+
+          actualizarCamposCondicionales();
+
+
+          if(!this.checkValidity()){
+
+            error.textContent =
+              "Falta algún dato obligatorio. Revise los campos marcados con *.";
+
+            error.style.display =
+              "block";
+
+            this.reportValidity();
+
+            return;
+
+          }
+
+
+          const mensaje =
+            construirMensaje();
+
+
+          const url =
+            `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+
+
+          window.location.href =
+            url;
+
+        }
+      );
+
 
     actualizarCamposCondicionales();
+
   </script>
+
 </body>
 </html>
